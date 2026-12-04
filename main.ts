@@ -6,7 +6,7 @@
 //
 // Usage (outside the grader): MAKEFUN_OUTPUT_DIR=out node main.ts
 
-import { cpSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { cpSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -27,8 +27,9 @@ const repoRoot = dirname(fileURLToPath(import.meta.url));
 const outDir = process.env.MAKEFUN_OUTPUT_DIR || '/output';
 
 function main(): void {
-  // Start from a clean output directory so both runs write identical bytes.
-  rmSync(outDir, { recursive: true, force: true });
+  // The output directory is a mount point in the grader: never remove it,
+  // just make sure it exists. cpSync below overwrites the same files each
+  // run, so both runs still write identical bytes.
   mkdirSync(outDir, { recursive: true });
 
   for (const name of ['game', 'screenshots']) {
