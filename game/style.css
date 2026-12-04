@@ -1,0 +1,26 @@
+/* Starlight Salvage — page chrome. The game itself is the canvas. */
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  background: #02040a;
+  overflow: hidden;
+}
+
+#wrap {
+  width: 100vw;
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+#game {
+  width: min(100vw, calc(100vh * 16 / 9));
+  height: auto;
+  aspect-ratio: 16 / 9;
+  display: block;
+  background: #02040a;
+  cursor: crosshair;
+}
